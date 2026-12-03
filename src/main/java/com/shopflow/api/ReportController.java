@@ -1,9 +1,9 @@
 package com.shopflow.api;
 
-import com.shopflow.config.SalesSummaryService;
 import com.shopflow.reporting.CsvWriter;
 import com.shopflow.reporting.InvoiceReportService;
 import com.shopflow.reporting.OrderReportService;
+import com.shopflow.service.SalesSummaryService;
 import com.shopflow.util.DateUtils;
 import java.io.IOException;
 import java.math.BigDecimal;

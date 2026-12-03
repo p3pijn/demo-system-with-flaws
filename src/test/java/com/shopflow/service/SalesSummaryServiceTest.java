@@ -1,9 +1,8 @@
-package com.shopflow.config;
+package com.shopflow.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.shopflow.domain.Order;
-import com.shopflow.service.TaxService;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.ZoneId;

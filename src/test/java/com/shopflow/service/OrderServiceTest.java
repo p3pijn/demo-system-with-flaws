@@ -2,7 +2,6 @@ package com.shopflow.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.shopflow.config.SalesSummaryService;
 import com.shopflow.dto.OrderDto;
 import com.shopflow.dto.OrderRequest;
 import com.shopflow.domain.OrderStatus;

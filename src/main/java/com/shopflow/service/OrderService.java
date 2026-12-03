@@ -1,6 +1,5 @@
 package com.shopflow.service;
 
-import com.shopflow.config.SalesSummaryService;
 import com.shopflow.domain.Customer;
 import com.shopflow.domain.CustomerTier;
 import com.shopflow.domain.Order;
@@ -19,7 +18,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
@@ -34,7 +32,7 @@ public class OrderService {
 
     public OrderService(OrderRepository orderRepository, ProductRepository productRepository,
                         CustomerService customerService, PricingService pricingService,
-                        @Lazy SalesSummaryService salesSummaryService) {
+                        SalesSummaryService salesSummaryService) {
         this.orderRepository = orderRepository;
         this.productRepository = productRepository;
         this.customerService = customerService;

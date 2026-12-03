@@ -1,8 +1,7 @@
-package com.shopflow.config;
+package com.shopflow.service;
 
 import com.shopflow.domain.CustomerTier;
 import com.shopflow.domain.Order;
-import com.shopflow.service.TaxService;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
