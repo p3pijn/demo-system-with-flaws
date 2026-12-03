@@ -59,6 +59,11 @@ public class OrderController {
         return orderService.pay(id);
     }
 
+    @PostMapping("/{id}/complete")
+    public OrderDto complete(@PathVariable Long id) {
+        return orderService.markCompleted(id);
+    }
+
     @PostMapping("/{id}/shipments")
     public ShipmentDto ship(@PathVariable Long id, @RequestBody ShipmentDto body) {
         return shipmentService.createShipment(id, body.getStreet(), body.getZip(), body.getCity(),

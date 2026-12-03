@@ -1,5 +1,6 @@
 package com.shopflow.service;
 
+import com.shopflow.config.SalesSummaryService;
 import com.shopflow.domain.Customer;
 import com.shopflow.domain.CustomerTier;
 import com.shopflow.domain.Order;
@@ -18,6 +19,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
@@ -28,13 +30,16 @@ public class OrderService {
     private final ProductRepository productRepository;
     private final CustomerService customerService;
     private final PricingService pricingService;
+    private final SalesSummaryService salesSummaryService;
 
     public OrderService(OrderRepository orderRepository, ProductRepository productRepository,
-                        CustomerService customerService, PricingService pricingService) {
+                        CustomerService customerService, PricingService pricingService,
+                        @Lazy SalesSummaryService salesSummaryService) {
         this.orderRepository = orderRepository;
         this.productRepository = productRepository;
         this.customerService = customerService;
         this.pricingService = pricingService;
+        this.salesSummaryService = salesSummaryService;
     }
 
     public OrderDto create(OrderRequest request) {
@@ -159,6 +164,14 @@ public class OrderService {
         Order order = load(id);
         transition(order, OrderStatus.PAID);
         return toDto(orderRepository.save(order));
+    }
+
+    public OrderDto markCompleted(Long orderId) {
+        Order order = load(orderId);
+        order.setStatus(OrderStatus.DELIVERED);
+        Order saved = orderRepository.save(order);
+        salesSummaryService.recordSale(saved);
+        return toDto(saved);
     }
 
     public List<OrderDto> list(LocalDate from, LocalDate to, Integer page, Integer size) {
