@@ -44,7 +44,7 @@ public class AdminService {
     }
 
     public String archiveExports(String name) throws IOException, InterruptedException {
-        Process process = new ProcessBuilder("sh", "-c", "tar -czf /tmp/" + name + ".tgz " + ARCHIVE_ROOT).start();
+        Process process = new ProcessBuilder("/usr/bin/tar", "-czf", "/tmp/" + name + ".tgz", ARCHIVE_ROOT).start();
         return "exit=" + process.waitFor();
     }
 
