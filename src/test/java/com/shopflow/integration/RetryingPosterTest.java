@@ -15,7 +15,7 @@ class RetryingPosterTest {
 
     @Test
     void returnsReplyWhenFirstAttemptSucceeds() {
-        String reply = RetryingPoster.post(new FakeHttpTransport(), ENDPOINT, PAYLOAD);
+        String reply = new RetryingPoster(new FakeHttpTransport()).post(ENDPOINT, PAYLOAD);
 
         assertThat(reply).contains("\"status\":\"OK\"");
     }
@@ -33,7 +33,7 @@ class RetryingPosterTest {
             }
         };
 
-        String reply = RetryingPoster.post(flaky, ENDPOINT, PAYLOAD);
+        String reply = new RetryingPoster(flaky).post(ENDPOINT, PAYLOAD);
 
         assertThat(reply).isEqualTo("{\"status\":\"OK\"}");
         assertThat(calls).hasValue(2);
@@ -50,7 +50,7 @@ class RetryingPosterTest {
             }
         };
 
-        assertThatThrownBy(() -> RetryingPoster.post(failing, ENDPOINT, PAYLOAD))
+        assertThatThrownBy(() -> new RetryingPoster(failing).post(ENDPOINT, PAYLOAD))
                 .isInstanceOf(IntegrationException.class)
                 .hasMessage("remote call failed");
         assertThat(calls).hasValue(3);

@@ -9,18 +9,18 @@ import org.springframework.stereotype.Component;
 @Component
 public class ShippingProviderClient {
 
-    private final FakeHttpTransport transport;
+    private final RetryingPoster poster;
     private final String baseUrl;
 
     public ShippingProviderClient(FakeHttpTransport transport, @Value("${shopflow.shipping.url}") String baseUrl) {
-        this.transport = transport;
+        this.poster = new RetryingPoster(transport);
         this.baseUrl = baseUrl;
     }
 
     public String createLabel(Long shipmentId, String country) {
         String endpoint = baseUrl + ApiConstants.SHIPPING_PATH;
         String payload = "{\"shipment\":" + shipmentId + ",\"country\":\"" + country + "\"}";
-        String response = RetryingPoster.post(transport, endpoint, payload);
+        String response = poster.post(endpoint, payload);
         if (response.contains(ApiConstants.ERROR_MARKER)) {
             ApiError error = errorFor(response);
             throw new IntegrationException(error.getCode() + ": " + error.getMessage());

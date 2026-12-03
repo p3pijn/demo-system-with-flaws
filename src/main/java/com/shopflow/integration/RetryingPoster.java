@@ -11,19 +11,16 @@ final class RetryingPoster {
     private static final int MAX_ATTEMPTS = 3;
     private static final long BACKOFF_MILLIS = 50L;
 
-    private RetryingPoster() {
+    private final FakeHttpTransport transport;
+
+    RetryingPoster(FakeHttpTransport transport) {
+        this.transport = transport;
     }
 
-    static String post(FakeHttpTransport transport, String endpoint, String payload) {
-        int attempt = 0;
-        String response = null;
-        while (response == null && attempt < MAX_ATTEMPTS) {
-            attempt++;
+    String post(String endpoint, String payload) {
+        for (int attempt = 1;; attempt++) {
             try {
-                response = transport.post(endpoint, payload);
-                if (response == null || !response.contains("OK")) {
-                    throw new IOException("unexpected reply");
-                }
+                return sendOrFail(endpoint, payload);
             } catch (IOException ex) {
                 LOG.warn("attempt {} failed: {}", attempt, ex.getMessage());
                 if (attempt >= MAX_ATTEMPTS) {
@@ -31,6 +28,13 @@ final class RetryingPoster {
                 }
                 pause(attempt);
             }
+        }
+    }
+
+    private String sendOrFail(String endpoint, String payload) throws IOException {
+        String response = transport.post(endpoint, payload);
+        if (response == null || !response.contains("OK")) {
+            throw new IOException("unexpected reply");
         }
         return response;
     }
