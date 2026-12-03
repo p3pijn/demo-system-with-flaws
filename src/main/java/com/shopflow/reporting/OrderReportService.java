@@ -30,22 +30,7 @@ public class OrderReportService {
             rows.add(new Object[] {order.getId(), customer, order.getStatus(),
                 ReportFormatter.formatMoney(order.getTotal())});
         }
-        StringBuilder sb = new StringBuilder();
-        sb.append(header).append('\n');
-        for (Object[] row : rows) {
-            for (int i = 0; i < row.length; i++) {
-                String cell = row[i] == null ? "" : String.valueOf(row[i]);
-                if (cell.contains(",") || cell.contains("\"")) {
-                    cell = "\"" + cell.replace("\"", "\"\"") + "\"";
-                }
-                sb.append(cell);
-                if (i < row.length - 1) {
-                    sb.append(',');
-                }
-            }
-            sb.append('\n');
-        }
-        return sb.toString();
+        return CsvWriter.write(header, rows);
     }
 
     public int convertToPdf(String fileName) throws IOException, InterruptedException {
