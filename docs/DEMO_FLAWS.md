@@ -1,6 +1,6 @@
 # ShopFlow: flaw catalog (presenter notes)
 
-All paths are relative to `src/main/java/com/example/shopflow/` unless marked otherwise. Line numbers refer to the committed state of the code. Complexity values are approximate McCabe counts (decision points + 1, counted per SPEC §7), not output from Sigrid.
+All paths are relative to `src/main/java/com/shopflow/` unless marked otherwise. Line numbers refer to the committed state of the code. Complexity values are approximate McCabe counts (decision points + 1, counted per SPEC §7), not output from Sigrid.
 
 ## Size
 
