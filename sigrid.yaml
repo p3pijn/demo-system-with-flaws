@@ -1,2 +1,17 @@
 languages:
   - name: "Java"
+
+architecture:
+  undesirable_dependencies:
+    - source: "^src/main/java/com/shopflow/repository$"
+      target: "^src/main/java/com/shopflow/service$"
+    - source: "^src/main/java/com/shopflow/domain$"
+      target: "^src/main/java/com/shopflow/repository$"
+    - source: "^src/main/java/com/shopflow/domain$"
+      target: "^src/main/java/com/shopflow/dto$"
+    - source: "^src/main/java/com/shopflow/reporting$"
+      target: "^src/main/java/com/shopflow/repository$"
+    - source: "^src/main/java/com/shopflow/integration$"
+      target: "^src/main/java/com/shopflow/api$"
+    - source: "^src/main/java/com/shopflow/util$"
+      target: "^src/main/java/com/shopflow/domain$"
