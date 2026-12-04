@@ -1,12 +1,15 @@
 package com.shopflow.api;
 
+import com.shopflow.config.SalesSummaryService;
 import com.shopflow.reporting.CsvWriter;
 import com.shopflow.reporting.InvoiceReportService;
 import com.shopflow.reporting.OrderReportService;
 import com.shopflow.util.DateUtils;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -20,10 +23,18 @@ public class ReportController {
 
     private final OrderReportService orderReports;
     private final InvoiceReportService invoiceReports;
+    private final SalesSummaryService salesSummary;
 
-    public ReportController(OrderReportService orderReports, InvoiceReportService invoiceReports) {
+    public ReportController(OrderReportService orderReports, InvoiceReportService invoiceReports,
+                            SalesSummaryService salesSummary) {
         this.orderReports = orderReports;
         this.invoiceReports = invoiceReports;
+        this.salesSummary = salesSummary;
+    }
+
+    @GetMapping("/sales-summary")
+    public Map<LocalDate, BigDecimal> salesSummary() {
+        return salesSummary.getSummary();
     }
 
     @GetMapping(value = "/orders.csv", produces = "text/csv")

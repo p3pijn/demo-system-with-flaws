@@ -2,10 +2,12 @@ package com.shopflow.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.shopflow.config.SalesSummaryService;
 import com.shopflow.dto.OrderDto;
 import com.shopflow.dto.OrderRequest;
 import com.shopflow.domain.OrderStatus;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -17,6 +19,9 @@ class OrderServiceTest {
 
     @Autowired
     private OrderService orderService;
+
+    @Autowired
+    private SalesSummaryService salesSummaryService;
 
     @Test
     void createOrderPricesLines() {
@@ -41,6 +46,20 @@ class OrderServiceTest {
         request.setItems(items);
         OrderDto created = orderService.create(request);
         assertThat(orderService.pay(created.getId()).getStatus()).isEqualTo(OrderStatus.PAID.name());
+    }
+
+    @Test
+    void markCompletedRecordsSaleInSummary() {
+        Map<Long, Integer> items = new HashMap<>();
+        items.put(2L, 1);
+        OrderRequest request = new OrderRequest();
+        request.setCustomerId(3L);
+        request.setItems(items);
+        OrderDto created = orderService.create(request);
+        OrderDto completed = orderService.markCompleted(created.getId());
+        assertThat(completed.getStatus()).isEqualTo(OrderStatus.DELIVERED.name());
+        assertThat(salesSummaryService.getSummary())
+                .containsKey(LocalDate.now(ZoneId.of("Europe/Amsterdam")));
     }
 
     @Test
