@@ -8,6 +8,32 @@ public final class CsvWriter {
     private CsvWriter() {
     }
 
+    public static String write(String header, List<Object[]> rows) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(header).append('\n');
+        for (Object[] row : rows) {
+            appendRow(sb, row);
+        }
+        return sb.toString();
+    }
+
+    private static void appendRow(StringBuilder sb, Object[] row) {
+        for (int i = 0; i < row.length; i++) {
+            sb.append(quote(row[i] == null ? "" : String.valueOf(row[i])));
+            if (i < row.length - 1) {
+                sb.append(',');
+            }
+        }
+        sb.append('\n');
+    }
+
+    private static String quote(String cell) {
+        if (cell.contains(",") || cell.contains("\"")) {
+            return "\"" + cell.replace("\"", "\"\"") + "\"";
+        }
+        return cell;
+    }
+
     public static List<String> parseLine(String line, char delimiter) {
         List<String> cells = new ArrayList<>();
         if (line == null) {

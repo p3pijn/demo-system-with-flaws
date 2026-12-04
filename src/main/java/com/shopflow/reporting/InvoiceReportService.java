@@ -26,21 +26,6 @@ public class InvoiceReportService {
             rows.add(new Object[] {invoice.getInvoiceNumber(), invoice.getOrderId(),
                 ReportFormatter.formatMoney(invoice.getAmount()), ReportFormatter.formatDate(invoice.getIssuedOn())});
         }
-        StringBuilder sb = new StringBuilder();
-        sb.append(header).append('\n');
-        for (Object[] row : rows) {
-            for (int i = 0; i < row.length; i++) {
-                String cell = row[i] == null ? "" : String.valueOf(row[i]);
-                if (cell.contains(",") || cell.contains("\"")) {
-                    cell = "\"" + cell.replace("\"", "\"\"") + "\"";
-                }
-                sb.append(cell);
-                if (i < row.length - 1) {
-                    sb.append(',');
-                }
-            }
-            sb.append('\n');
-        }
-        return sb.toString();
+        return CsvWriter.write(header, rows);
     }
 }
